@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!--It ensures the browser can display every character including emojis and accents.-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--For mobile devices to match the width of the phone.-->
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css"> <!--Linking the HTML structure to the CSS file.-->
+</head>
+<body>
+    <nav id="home">
+        <div class="logo">WeatherApp</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>       <!--'#' Links to the element with id='home'-->
+            <li><a href="#search">Search</a></li>   <!--'#' Links to the element with id='search'-->
+            <li><a href="#about">About</a></li>     <!--'#' Links to the element with id='about'-->
+            <li><button id="authBtn" class="auth-btn">Login/Signup</button></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span> <!--We will turn these three emplty containers into short white lines to create the 'Hamburger' icon.-->
+        </div>
+    </nav>
+    <main>
+        <section id="auth-section" class="auth-container hidden">
+    
+            <div id="login-card" class="auth-card">
+                <h2>Welcome Back!</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="auth-btn">Log In</button>
+                </form>
+                <p class="switch-text">
+                    Don't have an account? <span id="show-signup">Sign Up</span>
+                </p>
+                <p id="login-error" class="error-msg"></p>
+            </div>
+
+            <div id="signup-card" class="auth-card hidden">
+                <h2>Create Account</h2>
+                <form id="signup-form">
+                    <input type="text" id="signup-username" placeholder="Username" required>
+                    <input type="email" id="signup-email" placeholder="Email Address" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button type="submit" class="auth-btn">Sign Up</button>
+                </form>
+                <p class="switch-text">
+                    Already have an account? <span id="show-login">Log In</span>
+                </p>
+                <p id="signup-error" class="error-msg"></p>
+            </div>
+
+            <div id="user-profile" class="profile-card hidden">
+                <h2>Hello, <span id="display-username">User</span>!</h2>
+                <button id="logout-btn" class="logout-btn">Log Out</button>
+            </div>
+        </section>
+        <section id="search"> <!--section tag to help the navbar link to scroll here.-->
+            <div class="search-container">
+                <input type="text" id="city-input" placeholder="Enter a city name">
+                <button id="search-button">Search</button>
+            </div>
+            <p id="error-message" class="error"></p> <!--Displays an error message in case of invalid city, blank otherwise.-->
+        </section>
+
+        <section id="weather" class="weather-hidden">
+            <div class="weather-main"> <!--The upper section of the weather card.-->
+                <div class="city-header">
+                    <h2 id="city-name">City Name</h2>
+                </div>
+                <p id="date">Date</p>
+                <div class="temp-container">
+                    <img id="weather-icon" src="" alt="Weather Icon">
+                    <h1 id="temperature">--&deg;C</h1>
+
+                    <button id="unit-toggle" class="toggle-button">°F</button> <!--The toggle button for unit conversion, initially diplays temperature in degree Celcius.-->
+                </div>
+                <p id="description">Weather Description</p> <!--Gets changed to the type of weather.-->
+            </div>
+
+            <div class="weather-details"> <!--The lower section of the weather card.-->
+            <div class="detail-card">
+                <p>Humidity</p>
+                <span id="humidity">--&percnt;</span>
+            </div>
+            <div class="detail-card">
+                <p>Wind Speed</p>
+                <span id="wind-speed">-- km/h</span>
+            </div>
+            <div class="detail-card">
+                <p>Pressure</p>
+                <span id="pressure">-- hPa</span>
+            </div>
+            </div>
+            
+            <div class="forecast-section">
+            <h3>7-Day Forecast</h3>
+                <div id="forecast-grid" class="forecast-grid">
+                </div> <!--This is an empty box in HTML structure, but the JavaScript will inject the HTML code inside it dynamically after calling the API and looping it 7 times.-->
+            </div>
+        </section>
+    </main>
+
+    <section id="about">
+        <div class="about-container">
+            <h2>About WeatherApp</h2>
+            <p>
+                  This application is designed as a winter-learning-task by KodeinKGP to provide real-time 
+                weather updates of different cities all over the world. Built using HTML, CSS, and JavaScript, 
+                   it fetches live data from weatherAPI and displays them with proper weather descriptions.
+            </p>
+            <img src="https://cdn.jim-nielsen.com/ios/512/weather-2017-06-19.png?rf=1024" alt="Weather Concept Icon" class="about-icon">
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/sahil-akash-00b74a377?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Brir2QMQsT7uolD1DzmRRYg%3D%3D" target="_blank">LinkedIn</a>
+        </div>
+        <div class="legal-links">
+            <a href="#" target="_blank">Terms & Conditions</a> |
+            <a href="#" target="_blank">Privacy Policy</a>
+        </div>
+        <p>&copy; 2025 WeatherApp. All rights reserved.</p>
+        
+        <button id="back-to-top-button" class="back-to-top">⬆ Top</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

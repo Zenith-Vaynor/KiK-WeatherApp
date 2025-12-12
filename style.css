@@ -1,0 +1,495 @@
+/*Applying a universal reset to remove any default browser formatting.*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*To prevent any layout breakage due to default browser settings.*/
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*Defining the Global Variables for the theme*/
+:root {
+    --primary-color: #4a90e2;   
+    --secondary-color: #2c3e50; 
+    --text-color: #333;
+    --bg-color: #f4f7f6;
+    --white: #ffffff;
+} /*We will be using the variable names rather than the color codes.*/
+
+/*Setting the color variables for the night-mode view, overwrites the global rules.*/
+/*This rule applies when the <body> tag has the class night-mode (added by JavaScript).*/
+body.night-mode {
+    --primary-color: #76b5fe;   
+    --secondary-color: #ecf0f1;
+    --text-color: #f4f7f6;
+    --bg-color: #1a1d21;       
+    --white: #2c3e50;          /*Using the name white to be consistent with the previous naming, referring to the secondary bg color*/
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+html { /*Selects the root HTML element to style the overall webpage.*/
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px; /*To prevent the search bar from hiding behind the nav-bar*/
+}
+
+nav {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    display: flex;                 /*flexbox to align the items easily*/
+    justify-content: space-between; 
+    align-items: center;            
+    padding: 1rem 2rem;            /*1 rem = 16 px*/
+    position: fixed;               /*To stick it to the top*/
+    top: 0;                        /*To pin it to the very top pixel of the browser window.*/
+    width: 100%;
+    z-index: 1000;                 /*Ensures that the navbar stays floating on top of everything.*/
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none; /*To remove the default bullet points*/
+    display: flex;    /*To make list items horizontal*/
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none; /*To remove underline*/
+    color: var(--white);
+    font-weight: 500;
+    transition: color 0.3s ease; 
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/*We need to hide the Hamburger icon by default as we only want it on mobile.*/
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+main {
+    padding-top: 100px; /*We need to add the top-padding because the navbar is fixed, and without this padding, the searchbar would be hidden behind the navbar.*/
+    padding-bottom: 50px;
+    min-height: 80vh; /*80% of the Viewport Height. This ensures footer stays pushed at the bottom on short pages.*/
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+.auth-btn {
+    background-color: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.auth-btn:hover {
+    background-color: var(--white);
+    color: var(--secondary-color);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 2rem auto; /* Centers it and adds bottom spacing */
+    padding: 20px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.auth-card, .profile-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.auth-btn, .logout-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.logout-btn {
+    background-color: #e74c3c; 
+}
+
+.switch-text {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+.switch-text span {
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Utility Class to Hide Elements */
+.hidden {
+    display: none;
+}
+
+.error-msg {
+    color: red;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+#search {
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 600px; /*This prevents the bar from getting too wide on desktop.*/
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#city-input {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    width: 70%;
+    transition: border-color 0.3s;
+}
+
+#city-input:focus {
+    border-color: var(--primary-color);
+}
+
+#search-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: #357abd; 
+}
+
+#weather {
+    background-color: var(--white);
+    margin-top: 2rem;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+#weather:hover {
+    transform: translateY(-5px); /* A slight lift effect when we hover the mouse over*/
+}
+
+.toggle-button {
+    margin-left: 15px; 
+    padding: 5px 10px;
+    border: 2px solid var(--secondary-color);
+    background-color: transparent;
+    color: var(--secondary-color);
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.city-header {
+    display: flex;
+    justify-content: center; /* Center them together */
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-button:hover {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+/*for Night Mode*/
+body.night-mode .toggle-button {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+body.night-mode .toggle-button:hover {
+    background-color: var(--secondary-color);
+    color: #1a1d21; 
+}
+
+.weather-main h2 {
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+.temp-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+}
+
+#temperature {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+#weather-icon {
+    width: 100px;
+    height: 100px;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: space-around; /*Ensures proper spacing between the three items.*/
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee; /*This draws the thin grey line separating the top and bottom halves of the card.*/
+}
+
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-card p {
+    font-size: 0.9rem;
+    color: #777; 
+    margin-bottom: 5px;
+}
+
+.detail-card span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+#about {
+    padding: 50px 20px;
+    background-color: var(--white); 
+    text-align: center;
+    margin-top: 50px;
+}
+
+.about-container {
+    max-width: 800px;
+    margin: 0 auto; /*Centers the container*/
+}
+
+.about-icon {
+    width: 150px;
+    margin-top: 20px;
+    opacity: 0.8;
+}
+
+footer {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative; /*This is needed for the Back-to-Top button positioning.*/
+}
+
+.footer-links, .legal-links {
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.9rem;
+}
+
+footer a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.back-to-top {
+    position: absolute; /*This takes the button out of the normal flow.*/
+    right: 20px;
+    bottom: 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.back-to-top:hover {
+    background-color: #357abd; 
+}
+
+/*The Weather card will be hidden until we input the city name.*/
+/*We will toggle this class using JavaScript.*/
+.weather-hidden {
+    display: none; 
+}
+
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none; /*This hides the links on mobile initially.*/
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--secondary-color);
+        position: absolute;
+        top: 60px; /*To push it below the navbar*/
+        left: 0;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    /*This class will be added by JS when we click the hamburger.*/
+    .nav-links.active {
+        display: flex; 
+    }
+
+    .hamburger {
+        display: block; /*It was 'display: none' before in the Desktop mode.*/
+    }
+
+    .hamburger span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--white);
+        transition: all 0.3s ease;
+    }
+
+    /*Adjusting Layouts for small screens.*/
+    #search {
+        width: 90%;
+    }
+
+    #city-input {
+        width: 60%;
+    }
+
+    .weather-details {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .detail-card {
+        border-bottom: 1px solid #eee; /*Adding lines between stacked items.*/
+        padding-bottom: 10px;
+    }
+}
+
+.forecast-section {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.forecast-section h3 {
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+}
+
+.forecast-grid {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto; /*This allows horizontal scrolling if they don't fit.*/
+    padding-bottom: 10px; 
+}
+
+.forecast-grid::-webkit-scrollbar { /*Adding a Custom Scrollbar*/
+    height: 8px;
+}
+.forecast-grid::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+.forecast-card {
+    min-width: 100px; 
+    background-color: var(--bg-color);
+    padding: 15px 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.forecast-card:hover {
+    transform: scale(1.03); /*Pop out effect*/
+}
+
+.forecast-date {
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.forecast-temp {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin: 5px 0;
+}
+
+.forecast-desc {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+body.night-mode .forecast-card {
+    background-color: #2c3e50;
+}
+body.night-mode .forecast-desc {
+    color: #bbb;
+}
